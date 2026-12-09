@@ -87,8 +87,11 @@ function parseNetSheet(ws, sheetLabel) {
 
 // Map raw sheet names from the workbook to cleaner display labels
 const SHEET_LABEL_MAP = {
+  "all products": "Dental NET",
   "dental rrp": "Dental NET",
+  "spares": "Spares NET",
   "spares rrp": "Spares NET",
+  "extra-oral devices": "Extra-Oral NET",
   "sheet1": "Extra-Oral NET",
 };
 
@@ -121,16 +124,15 @@ async function fetchAndParse(url, sheetNames) {
   return { products, foundSheets };
 }
 
-export async function parseNordicPricesFromUrls(netUrl, extraOralUrl) {
-  const [main, extraOral] = await Promise.all([
-    fetchAndParse(netUrl, ["DENTAL RRP", "SPARES RRP"]),
-    fetchAndParse(extraOralUrl, null),
+export async function parseNordicPricesFromUrls(netUrl) {
+  // 2027 workbook holds all three sheets in one file
+  const { products, foundSheets: sheetNames } = await fetchAndParse(netUrl, [
+    "ALL PRODUCTS",
+    "EXTRA-ORAL DEVICES",
+    "SPARES",
   ]);
 
-  const products = [...main.products, ...extraOral.products];
-  const sheetNames = [...main.foundSheets, ...extraOral.foundSheets];
-
-  if (products.length === 0) throw new Error("No products found in Nordic price files.");
+  if (products.length === 0) throw new Error("No products found in Nordic price file.");
 
   return { products, sheetNames };
 }

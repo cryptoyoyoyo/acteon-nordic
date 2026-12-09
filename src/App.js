@@ -10,7 +10,6 @@ import {
 } from "./exchangeRates";
 
 const netUrl = `${process.env.PUBLIC_URL}/data/nordic-net-prices.xlsx`;
-const extraOralUrl = `${process.env.PUBLIC_URL}/data/nordic-extra-oral.xlsx`;
 const bottomUrl = `${process.env.PUBLIC_URL}/data/nordic-bottom-prices.xlsx`;
 const NUM_SLOTS = 5;
 
@@ -464,7 +463,7 @@ export default function App() {
       setLoadError("");
       try {
         const [prices, bottom] = await Promise.all([
-          parseNordicPricesFromUrls(netUrl, extraOralUrl),
+          parseNordicPricesFromUrls(netUrl),
           parseBottomPricesFromUrl(bottomUrl).catch(err => { console.error(err); return null; }),
         ]);
         if (cancelled) return;
@@ -518,7 +517,7 @@ export default function App() {
         <div className="divider" />
         <div className="title-block">
           <div className="title">Price Search</div>
-          <div className="subtitle">NORDIC NET PRICE LIST 2026</div>
+          <div className="subtitle">NORDIC NET PRICE LIST 2027</div>
         </div>
         {!loading && !loadError && (
           <>
