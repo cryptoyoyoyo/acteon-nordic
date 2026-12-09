@@ -3,11 +3,8 @@ import * as XLSX from "xlsx";
 /**
  * Parses the Nordic NET price workbooks.
  *
- * Two workbooks:
- * 1. NORDIC_DEALER_NET_PRICES — sheets: DENTAL RRP, SPARES RRP
- *    Columns: PRODUCT CODE | DESCRIPTION | NET
- * 2. NORDIC_EXTRA-ORAL_DEVICES — sheet: Sheet1
- *    Columns: PRODUCT CODE | DESCRIPTION | NET €
+ * One workbook (2027): sheets ALL PRODUCTS, EXTRA-ORAL DEVICES, SPARES
+ * Columns: PRODUCT CODE | DESCRIPTION | NET €
  *
  * Section header rows (no product code) label categories.
  *
@@ -72,6 +69,9 @@ function parseNetSheet(ws, sheetLabel) {
       currentCategory = String(name).trim();
       continue;
     }
+
+    // Footnote text sitting in the code column (no description, no price) is not a product
+    if (!hasName && toNumber(net) === null) continue;
 
     products.push({
       code: String(code).trim(),
