@@ -4,6 +4,7 @@ import logo from "./assets/acteon-logo.jpg";
 import { parseNordicPricesFromUrls } from "./parseNordicPrices";
 import { parseBottomPricesFromUrl } from "./parseBottomPrices";
 import catalogueLookup from "./catalogueLookup.json";
+import { codeMatches } from "./codeMatch";
 import {
   CURRENCY_META, DEFAULT_RATES, DEFAULT_CURRENCY,
   loadRates, saveRates, resetRates, buildCurrencies, formatCurrency
@@ -132,7 +133,7 @@ function ProductSearchDropdown({ priceData, bottomData, currency, value, onSelec
     if (!priceData || !query.trim() || value) return [];
     const q = query.trim().toLowerCase();
     return priceData.products
-      .filter(p => p.code.toLowerCase().includes(q) || (p.name && p.name.toLowerCase().includes(q)))
+      .filter(p => codeMatches(p.code, q) || (p.name && p.name.toLowerCase().includes(q)))
       .slice(0, 12);
   }, [priceData, query, value]);
 
@@ -491,7 +492,7 @@ export default function App() {
     let pool = priceData.products;
     if (tab !== "All tabs") pool = pool.filter(p => p.sheet === tab);
     return pool.filter(p =>
-      p.code.toLowerCase().includes(q) || (p.name && p.name.toLowerCase().includes(q))
+      codeMatches(p.code, q) || (p.name && p.name.toLowerCase().includes(q))
     ).slice(0, 50);
   }, [priceData, search, tab]);
 
